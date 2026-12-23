@@ -50,4 +50,11 @@ unikey_helper_la_CXXFLAGS   = $(unikey_helper_la_CFLAGS)
 unikey_helper_la_LDFLAGS    = -avoid-version -rpath $(helperdir) \
                               -module @LIBTOOL_EXPORT_OPTIONS@
 
+# SCIM loads modules with dlopen(3); the libtool archives are not needed.
+install-data-hook:
+	rm -f $(DESTDIR)$(helperdir)/unikey-helper.la
+
+uninstall-hook:
+	rm -f $(DESTDIR)$(helperdir)/unikey-helper.so
+
 endif

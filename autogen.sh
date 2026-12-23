@@ -1,13 +1,9 @@
 #!/bin/sh
+# Generate the build system from a git checkout, then run configure from the
+# current directory unless NOCONFIGURE is set.
 set -e
-set -x
-
-autopoint
-libtoolize --automake --copy
-aclocal -I m4
-autoheader
-automake --add-missing --copy
-autoconf
-export CFLAGS="-g -O0"
-export CXXFLAGS="$CFLAGS"
-./configure $*
+srcdir=$(dirname "$0")
+(cd "$srcdir" && autoreconf --force --install --verbose)
+if [ -z "$NOCONFIGURE" ]; then
+    exec "$srcdir/configure" "$@"
+fi

@@ -1,79 +1,47 @@
 # Process this file with autoconf to produce a configure script.
-AC_PREREQ(2.59)
+AC_PREREQ([2.69])
 
-AC_INIT(scim-unikey, 0.3.2, mr.lequoctuan@gmail.com)
-
-cflags_set=${CFLAGS+set}
-cppflags_set=${CPPFLAGS+set}
-
-# Init automake stuff
-AM_INIT_AUTOMAKE
-AM_CONFIG_HEADER([config.h])
+AC_INIT([scim-unikey], [0.3.2], [https://github.com/scim-im/scim-unikey/issues])
 AC_CONFIG_SRCDIR([src/scim_unikey_const.h])
-AM_PROG_INSTALL_STRIP
+AC_CONFIG_HEADERS([config.h])
+AC_CONFIG_AUX_DIR([build-aux])
+AC_CONFIG_MACRO_DIR([m4])
 
+AM_INIT_AUTOMAKE([foreign])
+
+AM_GNU_GETTEXT_VERSION([0.21])
 AM_GNU_GETTEXT([external])
-AM_GNU_GETTEXT_VERSION(0.17)
 
-# Init libtool
-LT_INIT(disable-static)
-AC_PROG_LIBTOOL
+LT_INIT([disable-static])
 
 # Checks for programs.
 AC_PROG_CXX
 AC_PROG_CC
-AC_LANG(C++)
+AC_LANG([C++])
 
-AC_C_CONST
-AC_TYPE_SIZE_T
-
-SCIM_VERSION=1.4.0
-
-UNIKEY_CURRENT=1
-UNIKEY_REVISION=0
-UNIKEY_AGE=0
-
-AC_SUBST(UNIKEY_CURRENT)
-AC_SUBST(UNIKEY_REVISION)
-AC_SUBST(UNIKEY_AGE)
-
-PKG_CHECK_MODULES(GIO, [gio-2.0])
-AC_SUBST(GIO)
-
-PKG_CHECK_MODULES(SCIM,[scim >= $SCIM_VERSION])
+SCIM_VERSION=1.5.0
 AC_SUBST(SCIM_VERSION)
 
-PKG_CHECK_MODULES(SCIM_GTKUTILS,[scim-gtkutils >= $SCIM_VERSION],
-		  		[SCIM_HAS_GTKUTILS=yes],
-				[SCIM_HAS_GTKUTILS=no])
-AC_SUBST(SCIM_GTKUTILS)
+PKG_CHECK_MODULES(GIO, [gio-2.0])
+PKG_CHECK_MODULES(SCIM, [scim >= $SCIM_VERSION])
 
-if test "$SCIM_HAS_GTKUTILS" = "yes"; then
-  SCIM_BUILD_SETUP=1
-else
-  SCIM_BUILD_SETUP=0
+# The setup program is a standalone GTK4 application.
+AC_ARG_ENABLE([setup-ui],
+    AS_HELP_STRING([--disable-setup-ui], [do not build the GTK4 setup program]),
+    [], [enable_setup_ui=auto])
+SCIM_HAS_GTK=no
+if test "x$enable_setup_ui" != "xno"; then
+    PKG_CHECK_MODULES(GTK, [gtk4 >= 4.10], [SCIM_HAS_GTK=yes], [SCIM_HAS_GTK=no])
+    if test "x$enable_setup_ui" = "xyes" && test "x$SCIM_HAS_GTK" = "xno"; then
+        AC_MSG_ERROR([GTK4 is required for the setup program])
+    fi
 fi
-
-AM_CONDITIONAL(SCIM_BUILD_SETUP, [test "$SCIM_HAS_GTKUTILS" = "yes"])
-AC_SUBST(SCIM_BUILD_SETUP)
-
-
-# Checks for header files.
-AC_HEADER_STDC
-
-# Checks for library functions.
-AC_SUBST(ac_aux_dir)
+AM_CONDITIONAL(SCIM_BUILD_SETUP, [test "x$SCIM_HAS_GTK" = "xyes"])
 
 # libtool option to control which symbols are exported
 # right now, symbols starting with _ are not exported
 LIBTOOL_EXPORT_OPTIONS='-export-symbols-regex "^[[^_]].*"'
 AC_SUBST(LIBTOOL_EXPORT_OPTIONS)
-
-
-newprefix=`$PKG_CONFIG --variable=prefix scim`
-if test "x$newprefix" != "x"; then
-  prefix=$newprefix
-fi
 
 SCIM_ICONDIR=`$PKG_CONFIG --variable=icondir scim`
 SCIM_MODULEDIR=`$PKG_CONFIG --variable=moduledir scim`
@@ -97,4 +65,3 @@ AC_CONFIG_FILES([Makefile
   setup/Makefile
 ])
 AC_OUTPUT
-

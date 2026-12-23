@@ -5,6 +5,7 @@
 #include "keycons.h"
 #include "mactab.h"
 #include "dlg_macro_table.h"
+#include "dialog_utils.h"
 
 #define _(str) gettext(str)
 
@@ -33,7 +34,7 @@ GtkWidget* unikey_macro_dialog_new()
 {
     GtkBuilder* builder = gtk_builder_new();
 
-    gtk_builder_add_from_file(builder, GLADE_DATA_DIR "/setup-macro.glade", NULL);
+    gtk_builder_add_from_file(builder, GLADE_DATA_DIR "/setup-macro.ui", NULL);
 
     GtkWidget* dialog = GTK_WIDGET(gtk_builder_get_object(builder, "dlg_macro_table"));
 
@@ -374,18 +375,20 @@ void import_macro_clicked_cb(GtkButton *button, gpointer data)
     file = gtk_file_chooser_dialog_new(_("Choose file to import"),
                                        GTK_WINDOW(data),
                                        GTK_FILE_CHOOSER_ACTION_OPEN,
-                                       GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                       GTK_STOCK_OPEN, GTK_RESPONSE_OK,
+                                       _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                       _("_Open"), GTK_RESPONSE_OK,
                                        NULL);
 
     gtk_widget_set_sensitive(GTK_WIDGET(data), FALSE);
 
-    r = gtk_dialog_run(GTK_DIALOG(file));
+    r = run_dialog(GTK_DIALOG(file));
     if (r == GTK_RESPONSE_OK)
     {
-        fn = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(file));
+        GFile* gf = gtk_file_chooser_get_file(GTK_FILE_CHOOSER(file));
+        fn = gf ? g_file_get_path(gf) : NULL;
+        if (gf) g_object_unref(gf);
         macro.init();
-        macro.loadFromFile(fn);
+        if (fn) macro.loadFromFile(fn);
         g_free(fn);
 
         tree = GTK_TREE_VIEW(g_object_get_data(G_OBJECT(data), "tree_macro"));
@@ -405,7 +408,7 @@ void import_macro_clicked_cb(GtkButton *button, gpointer data)
         gtk_tree_selection_select_iter(select, &iter);
     }
 
-    gtk_widget_destroy(file);
+    gtk_window_destroy(GTK_WINDOW(file));
 
     gtk_widget_set_sensitive(GTK_WIDGET(data), TRUE);
 }
@@ -424,13 +427,13 @@ void export_macro_clicked_cb(GtkButton *button, gpointer data)
     file = gtk_file_chooser_dialog_new(_("Choose file to export"),
                                        GTK_WINDOW(data),
                                        GTK_FILE_CHOOSER_ACTION_SAVE,
-                                       GTK_STOCK_CANCEL, GTK_RESPONSE_CANCEL,
-                                       GTK_STOCK_SAVE, GTK_RESPONSE_OK,
+                                       _("_Cancel"), GTK_RESPONSE_CANCEL,
+                                       _("_Save"), GTK_RESPONSE_OK,
                                        NULL);
 
     gtk_widget_set_sensitive(GTK_WIDGET(data), FALSE);
 
-    r = gtk_dialog_run(GTK_DIALOG(file));
+    r = run_dialog(GTK_DIALOG(file));
     if (r == GTK_RESPONSE_OK)
     {
         macro.init();
@@ -450,12 +453,14 @@ void export_macro_clicked_cb(GtkButton *button, gpointer data)
             b = gtk_tree_model_iter_next(model, &iter);
         }
 
-        fn = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(file));
-        macro.writeToFile(fn);
+        GFile* gf = gtk_file_chooser_get_file(GTK_FILE_CHOOSER(file));
+        fn = gf ? g_file_get_path(gf) : NULL;
+        if (gf) g_object_unref(gf);
+        if (fn) macro.writeToFile(fn);
         g_free(fn);
     }
 
-    gtk_widget_destroy(file);
+    gtk_window_destroy(GTK_WINDOW(file));
 
     gtk_widget_set_sensitive(GTK_WIDGET(data), TRUE);
 }

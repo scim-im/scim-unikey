@@ -7,6 +7,7 @@
 #include <locale.h>
 #include <gtk/gtk.h>
 
+#include "dialog_utils.h"
 #include "dlg_main_setup.h"
 #include "config_utils.h"
 #include "scim_unikey_const.h"
@@ -17,18 +18,15 @@ int main(int argc, char** argv)
     bindtextdomain(PACKAGE_NAME, LOCALEDIR);
     textdomain(PACKAGE_NAME);
 
-    gtk_init(&argc, &argv);
+    gtk_init();
 
-    gtk_window_set_default_icon_from_file(SCIM_ICONDIR SCIM_UNIKEY_ICON_MAIN, NULL);
+    // The icon lives in the SCIM icon directory, not an icon theme.
+    gtk_icon_theme_add_search_path(
+        gtk_icon_theme_get_for_display(gdk_display_get_default()), SCIM_ICONDIR);
+    gtk_window_set_default_icon_name("scim-unikey");
 
     GtkWidget* main_dlg = unikey_main_setup_dialog_new(); // create main dlg
     gtk_window_set_title(GTK_WINDOW(main_dlg), "Scim-Unikey setup v" PACKAGE_VERSION);
-
-#if GTK_CHECK_VERSION(3, 0, 0)
-    g_signal_connect(G_OBJECT(main_dlg), "destroy", gtk_main_quit, NULL); // connect with signal
-#else
-    gtk_signal_connect(GTK_OBJECT(main_dlg), "destroy", gtk_main_quit, NULL); // connect with signal
-#endif
 
     UnikeyMainSetupOptions opt; // create option
     set_default_config(&opt); // create default option
@@ -37,7 +35,7 @@ int main(int argc, char** argv)
 
     unikey_main_setup_set_values(GTK_DIALOG(main_dlg), &opt); // set config for dialog
 
-    int ret = gtk_dialog_run(GTK_DIALOG(main_dlg));
+    int ret = run_dialog(GTK_DIALOG(main_dlg));
 
     if (ret == GTK_RESPONSE_OK) // if pressed OK
     {
@@ -47,6 +45,8 @@ int main(int argc, char** argv)
 
         force_engine_to_reload_config();
     }
+
+    gtk_window_destroy(GTK_WINDOW(main_dlg));
 
     return 0;
 }

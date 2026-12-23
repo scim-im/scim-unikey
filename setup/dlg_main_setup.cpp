@@ -1,13 +1,14 @@
 #include <gio/gio.h>
 #include <gtk/gtk.h>
 
+#include "dialog_utils.h"
 #include "dlg_macro_table.h"
 #include "dlg_main_setup.h"
 
 enum {COL_IM_NAME = 0};
 enum {COL_OC_NAME = 0};
 
-void macro_enable_toggle_cb(GtkToggleButton* btn, gpointer user_data);
+void macro_enable_toggle_cb(GtkCheckButton* btn, gpointer user_data);
 void macro_edit_button_cb(GtkButton* btn, gpointer user_data);
 
 
@@ -15,7 +16,7 @@ GtkWidget* unikey_main_setup_dialog_new()
 {
     GtkBuilder* builder = gtk_builder_new();
 
-    gtk_builder_add_from_file(builder, GLADE_DATA_DIR "/setup-main.glade", NULL);
+    gtk_builder_add_from_file(builder, GLADE_DATA_DIR "/setup-main.ui", NULL);
 
     GtkDialog* dlg = GTK_DIALOG(gtk_builder_get_object(builder, "dlg_main_setup"));
 
@@ -100,23 +101,23 @@ void unikey_main_setup_set_values(const GtkDialog* dlg, const UnikeyMainSetupOpt
 
 // set spellcheck?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_spellcheck"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->enableSpellcheck);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->enableSpellcheck);
 
 // set autorestorenonvn?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_autorestorenonvn"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->autoRestoreNonVn);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->autoRestoreNonVn);
 
 // set modernstyle?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_modernstyle"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->modernStyle);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->modernStyle);
 
 // set freemarking?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_freemarking"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->freeMarking);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->freeMarking);
 
 // set macroenable?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_macroenable"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->enableMacro);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->enableMacro);
 
 // if disable macro, disable btn_macroedit
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "btn_macroedit"));
@@ -124,7 +125,7 @@ void unikey_main_setup_set_values(const GtkDialog* dlg, const UnikeyMainSetupOpt
 
 // set processwatbegin?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_processwatbegin"));
-    gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(wid), opt->processwatbegin);
+    gtk_check_button_set_active(GTK_CHECK_BUTTON(wid), opt->processwatbegin);
 
 // set macro file name data
     g_object_set_data(G_OBJECT(dlg), "macrofile", opt->macrofile);
@@ -144,32 +145,32 @@ void unikey_main_setup_get_values(const GtkDialog* dlg, UnikeyMainSetupOptions *
 
 // get spellcheck?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_spellcheck"));
-    opt->enableSpellcheck = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->enableSpellcheck = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 
 // get autorestorenonvn?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_autorestorenonvn"));
-    opt->autoRestoreNonVn = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->autoRestoreNonVn = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 
 // get modernstyle?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_modernstyle"));
-    opt->modernStyle = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->modernStyle = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 
 // get freemarking?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_freemarking"));
-    opt->freeMarking = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->freeMarking = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 
 // get macroenable?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_macroenable"));
-    opt->enableMacro = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->enableMacro = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 
 // get processwatbegin?
     wid = GTK_WIDGET(g_object_get_data(G_OBJECT(dlg), "check_processwatbegin"));
-    opt->processwatbegin = gtk_toggle_button_get_active(GTK_TOGGLE_BUTTON(wid));
+    opt->processwatbegin = gtk_check_button_get_active(GTK_CHECK_BUTTON(wid));
 }
 
-void macro_enable_toggle_cb(GtkToggleButton* btn, gpointer user_data)
+void macro_enable_toggle_cb(GtkCheckButton* btn, gpointer user_data)
 {
-    gboolean b = gtk_toggle_button_get_active(btn);
+    gboolean b = gtk_check_button_get_active(btn);
     gtk_widget_set_sensitive(GTK_WIDGET(user_data), b);
 }
 
@@ -189,23 +190,26 @@ void macro_edit_button_cb(GtkButton* btn, gpointer user_data)
 
     unikey_macro_dialog_load_macro(GTK_DIALOG(dlg), macro);
 
-    int ret = gtk_dialog_run(GTK_DIALOG(dlg));
+    gtk_window_set_transient_for(GTK_WINDOW(dlg), GTK_WINDOW(parent_dlg));
+    int ret = run_dialog(GTK_DIALOG(dlg));
 
     if (ret == GTK_RESPONSE_OK)
     {
         unikey_macro_dialog_save_macro(GTK_DIALOG(dlg), &macro);
 
-        GFile* f = g_file_get_parent(g_file_new_for_path(macrofile));
+        GFile* file = g_file_new_for_path(macrofile);
+        GFile* f = g_file_get_parent(file);
         if (g_file_query_exists(f, NULL) == FALSE)
         {
-            g_file_make_directory(f, NULL, NULL);
+            g_file_make_directory_with_parents(f, NULL, NULL);
         }
         g_object_unref(f);
+        g_object_unref(file);
 
         macro.writeToFile(macrofile);
     }
 
-    gtk_widget_destroy(dlg);
+    gtk_window_destroy(GTK_WINDOW(dlg));
 
     gtk_widget_set_sensitive(parent_dlg, TRUE);
 }

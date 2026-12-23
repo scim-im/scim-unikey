@@ -1,22 +1,22 @@
 if SCIM_BUILD_SETUP
 
-INCLUDES = \
+AM_CPPFLAGS = \
     -I$(top_srcdir)/ukengine \
     -I$(top_srcdir)/src \
     -DSCIM_ICONDIR=\"@SCIM_ICONDIR@\" \
     -DGLADE_DATA_DIR=\"$(pkgdatadir)/setup\" \
     -DLOCALEDIR=\"$(localedir)\" \
-    -DLIBEXECDIR=\"$(libexecdir)\" \
-    -Wall
+    -DLIBEXECDIR=\"$(libexecdir)\"
 
 noinst_HEADERS = \
     dlg_main_setup.h \
     dlg_macro_table.h \
-    config_utils.h
+    config_utils.h \
+    dialog_utils.h
 
 glade_DATA = \
-    setup-main.glade \
-    setup-macro.glade
+    setup-main.ui \
+    setup-macro.ui
 
 gladedir = $(pkgdatadir)/setup
 
@@ -32,13 +32,15 @@ scim_setup_unikey_SOURCES = \
     config_utils.cpp
 
 scim_setup_unikey_CXXFLAGS = \
-    @SCIM_GTKUTILS_CFLAGS@ \
+    @GTK_CFLAGS@ \
+    @SCIM_CFLAGS@ \
     @GIO_CFLAGS@
 
-scim_setup_unikey_LDFLAGS = \
-    @SCIM_GTKUTILS_LIBS@ \
-    @GIO_LIBS@ \
-    $(top_builddir)/ukengine/libunikey-scim.la
+scim_setup_unikey_LDADD = \
+    $(top_builddir)/ukengine/libunikey-scim.la \
+    @GTK_LIBS@ \
+    @SCIM_LIBS@ \
+    @GIO_LIBS@
 
 # helper module: for launch setup
 helperdir                   = @SCIM_MODULEDIR@/Helper
@@ -47,8 +49,8 @@ unikey_helper_la_SOURCES    = scim_unikey_helper.cpp
 
 unikey_helper_la_CFLAGS     = @SCIM_CFLAGS@
 unikey_helper_la_CXXFLAGS   = $(unikey_helper_la_CFLAGS)
-unikey_helper_la_LDFLAGS    = -avoid-version -rpath $(helperdir) \
-                              -module @LIBTOOL_EXPORT_OPTIONS@
+unikey_helper_la_LIBADD     = @SCIM_LIBS@
+unikey_helper_la_LDFLAGS    = -avoid-version -module @LIBTOOL_EXPORT_OPTIONS@
 
 # SCIM loads modules with dlopen(3); the libtool archives are not needed.
 install-data-hook:

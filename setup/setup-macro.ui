@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.10"/>
+  <object class="GtkListStore" id="list_macro">
+    <columns>
+      <!-- column-name keys -->
+      <column type="gchararray"/>
+      <!-- column-name values -->
+      <column type="gchararray"/>
+    </columns>
+  </object>
+  <object class="GtkDialog" id="dlg_macro_table">
+    <property name="title" translatable="yes">Macro table definition</property>
+    <property name="default-width">650</property>
+    <property name="default-height">350</property>
+    <property name="modal">1</property>
+    <child internal-child="content_area">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <child>
+          <object class="GtkBox" id="main_macro_box">
+            <property name="spacing">6</property>
+            <property name="vexpand">1</property>
+            <child>
+              <object class="GtkScrolledWindow" id="macro_scroll_window">
+                <property name="hexpand">1</property>
+                <property name="vexpand">1</property>
+                <property name="has-frame">1</property>
+                <child>
+                  <object class="GtkTreeView" id="tree_macro">
+                    <property name="model">list_macro</property>
+                    <property name="search-column">0</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">5</property>
+                <child>
+                  <object class="GtkButton" id="btn_remove">
+                    <property name="label" translatable="yes">_Delete</property>
+                    <property name="use-underline">1</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="btn_removeall">
+                    <property name="label" translatable="yes">Delete _all</property>
+                    <property name="use-underline">1</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkSeparator">
+                    <property name="orientation">horizontal</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="btn_import">
+                    <property name="label" translatable="yes">_Import...</property>
+                    <property name="use-underline">1</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="btn_export">
+                    <property name="label" translatable="yes">_Export...</property>
+                    <property name="use-underline">1</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child type="action">
+      <object class="GtkButton" id="btn_cancel">
+        <property name="label" translatable="yes">_Cancel</property>
+        <property name="use-underline">1</property>
+      </object>
+    </child>
+    <child type="action">
+      <object class="GtkButton" id="btn_ok">
+        <property name="label" translatable="yes">_OK</property>
+        <property name="use-underline">1</property>
+      </object>
+    </child>
+    <action-widgets>
+      <action-widget response="cancel">btn_cancel</action-widget>
+      <action-widget response="ok" default="true">btn_ok</action-widget>
+    </action-widgets>
+  </object>
+</interface>

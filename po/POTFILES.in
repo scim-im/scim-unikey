@@ -3,6 +3,6 @@ src/im_engine.cpp
 src/unikey_instance.cpp
 setup/scim_unikey_helper.cpp
 setup/dlg_macro_table.cpp
-setup/setup-main.glade
-setup/setup-macro.glade
+setup/setup-main.ui
+setup/setup-macro.ui
 

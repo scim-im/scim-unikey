@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.10"/>
+  <object class="GtkListStore" id="list_input_method">
+    <columns>
+      <column type="gchararray"/>
+    </columns>
+    <data>
+      <row><col id="0" translatable="yes">Telex</col></row>
+      <row><col id="0" translatable="yes">Vni</col></row>
+      <row><col id="0" translatable="yes">Simple Telex</col></row>
+      <row><col id="0" translatable="yes">Simple Telex 2</col></row>
+    </data>
+  </object>
+  <object class="GtkListStore" id="list_output_charset">
+    <columns>
+      <column type="gchararray"/>
+    </columns>
+    <data>
+      <row><col id="0" translatable="yes">Unicode</col></row>
+      <row><col id="0" translatable="yes">TCVN3</col></row>
+      <row><col id="0" translatable="yes">VNI Win</col></row>
+      <row><col id="0" translatable="yes">VIQR</col></row>
+      <row><col id="0" translatable="yes">CString</col></row>
+      <row><col id="0" translatable="yes">NCR Decimal</col></row>
+      <row><col id="0" translatable="yes">NCR Hex</col></row>
+    </data>
+  </object>
+  <object class="GtkDialog" id="dlg_main_setup">
+    <property name="resizable">0</property>
+    <child internal-child="content_area">
+      <object class="GtkBox">
+        <property name="orientation">vertical</property>
+        <property name="spacing">12</property>
+        <property name="margin-start">12</property>
+        <property name="margin-end">12</property>
+        <property name="margin-top">12</property>
+        <property name="margin-bottom">12</property>
+        <child>
+          <object class="GtkFrame" id="fr_input_output">
+            <property name="label-widget">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">&lt;b&gt;Input/Output&lt;/b&gt;</property>
+                <property name="use-markup">1</property>
+              </object>
+            </property>
+            <child>
+              <object class="GtkGrid" id="box_io">
+                <property name="row-spacing">6</property>
+                <property name="column-spacing">12</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">6</property>
+                <property name="margin-top">6</property>
+                <property name="margin-bottom">6</property>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="xalign">0</property>
+                    <property name="label" translatable="yes">Input method:</property>
+                    <property name="mnemonic-widget">cbb_input_method</property>
+                    <layout><property name="column">0</property><property name="row">0</property></layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkComboBox" id="cbb_input_method">
+                    <property name="model">list_input_method</property>
+                    <property name="hexpand">1</property>
+                    <layout><property name="column">1</property><property name="row">0</property></layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkLabel">
+                    <property name="xalign">0</property>
+                    <property name="label" translatable="yes">Output charset: </property>
+                    <property name="mnemonic-widget">cbb_output_charset</property>
+                    <layout><property name="column">0</property><property name="row">1</property></layout>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkComboBox" id="cbb_output_charset">
+                    <property name="model">list_output_charset</property>
+                    <property name="hexpand">1</property>
+                    <layout><property name="column">1</property><property name="row">1</property></layout>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="GtkFrame" id="fr_options">
+            <property name="label-widget">
+              <object class="GtkLabel">
+                <property name="label" translatable="yes">&lt;b&gt;Options&lt;/b&gt;</property>
+                <property name="use-markup">1</property>
+              </object>
+            </property>
+            <child>
+              <object class="GtkBox">
+                <property name="orientation">vertical</property>
+                <property name="spacing">4</property>
+                <property name="margin-start">12</property>
+                <property name="margin-end">6</property>
+                <property name="margin-top">6</property>
+                <property name="margin-bottom">6</property>
+                <child>
+                  <object class="GtkCheckButton" id="check_spellcheck">
+                    <property name="label" translatable="yes">Enable spell check</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkCheckButton" id="check_autorestorenonvn">
+                    <property name="label" translatable="yes">Auto restore keys with invalid words</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkCheckButton" id="check_modernstyle">
+                    <property name="label" translatable="yes">Use oà, uý (instead of òa, úy)</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkCheckButton" id="check_freemarking">
+                    <property name="label" translatable="yes">Allow type with more freedom</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="spacing">12</property>
+                    <child>
+                      <object class="GtkCheckButton" id="check_macroenable">
+                        <property name="label" translatable="yes">Enable _macro</property>
+                        <property name="use-underline">1</property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkButton" id="btn_macroedit">
+                        <property name="label" translatable="yes">_Edit macro</property>
+                        <property name="use-underline">1</property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkCheckButton" id="check_processwatbegin">
+                    <property name="label" translatable="yes">Process _W at word begin</property>
+                    <property name="use-underline">1</property>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+    <child type="action">
+      <object class="GtkButton" id="btn_main_cancel">
+        <property name="label" translatable="yes">_Cancel</property>
+        <property name="use-underline">1</property>
+      </object>
+    </child>
+    <child type="action">
+      <object class="GtkButton" id="btn_main_ok">
+        <property name="label" translatable="yes">_OK</property>
+        <property name="use-underline">1</property>
+      </object>
+    </child>
+    <action-widgets>
+      <action-widget response="cancel">btn_main_cancel</action-widget>
+      <action-widget response="ok" default="true">btn_main_ok</action-widget>
+    </action-widgets>
+  </object>
+</interface>

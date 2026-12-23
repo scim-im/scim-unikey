@@ -2,11 +2,13 @@
 #include <string.h>
 #include <ctype.h>
 
+#include <scim.h>
+
 #include "dlg_main_setup.h"
 
 #include "scim_unikey_const.h"
 
-#define get_macro_file() (g_build_filename(g_getenv("HOME"), SCIM_IMENGINE_UNIKEY_MACROPATH, NULL))
+#define get_macro_file() (g_strconcat(scim::scim_get_user_data_dir().c_str(), SCIM_IMENGINE_UNIKEY_MACROPATH, NULL))
 void scim_set_config(const gchar* key, GType t, gpointer data);
 gboolean scim_get_config(const gchar* key, GType t, gpointer data);
 

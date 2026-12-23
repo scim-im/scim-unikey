@@ -559,8 +559,7 @@ bool UnikeyInstancePreedit::unikey_process_key_event(const KeyEvent& key)
                 {
                     UnikeyPutChar(key.code);
                     m_auto_commit = true;
-                    forward_key_event(key); // forward keyevent instead of return false
-                    return true;
+                    return false; // let the application insert the key
                 }
         } // end auto commit char
 
@@ -570,18 +569,14 @@ bool UnikeyInstancePreedit::unikey_process_key_event(const KeyEvent& key)
                  && (key.code == SCIM_KEY_w || key.code == SCIM_KEY_W))
         {
             UnikeyPutChar(key.code);
-            if (m_ukopt.macroEnabled==0)
-            {
-                forward_key_event(key);
-            }
-            else
-            {
-                m_preeditstring.push_back(key.code);
-                unikey_update_preedit_string(m_preeditstring, true);
-            }
-
             m_auto_commit = true;
-            
+
+            if (m_ukopt.macroEnabled==0)
+                return false; // let the application insert the key
+
+            m_preeditstring.push_back(key.code);
+            unikey_update_preedit_string(m_preeditstring, true);
+
             return true;
         }
 

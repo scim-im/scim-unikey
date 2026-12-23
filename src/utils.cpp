@@ -15,9 +15,7 @@ const char *getMacroFile()
 	// Static: the returned pointer must outlive this call.
 	static scim::String s;
 
-	const char *home = getenv("HOME");
-	s = home ? home : "";
-	s.append(SCIM_IMENGINE_UNIKEY_MACROPATH);
+	s = scim::scim_get_user_data_dir() + SCIM_IMENGINE_UNIKEY_MACROPATH;
 
 	int k=s.length()-1;
 	if ((s.at(0)=='\"' && s.at(k)=='\"'))

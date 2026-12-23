@@ -20,8 +20,7 @@
  * Free Software Foundation, Inc., 59 Temple Place - Suite 330,
  * Boston, MA 02111-1307, USA.
  */
-#ifndef __UK_INPUT_PROCESSOR_H
-#define __UK_INPUT_PROCESSOR_H
+#pragma once
 
 #include "keycons.h"
 #include "vnlexi.h"
@@ -118,7 +117,5 @@ DllInterface extern UkKeyMapping MsViMethodMapping[];
 extern VnLexiName IsoVnLexiMap[];
 inline VnLexiName IsoToVnLexi(int keyCode)
 {
-    return (keyCode >= 256)? vnl_nonVnChar : IsoVnLexiMap[keyCode];
+    return (keyCode < 0 || keyCode >= 256)? vnl_nonVnChar : IsoVnLexiMap[keyCode];
 }
-
-#endif

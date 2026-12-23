@@ -12,10 +12,11 @@
 
 const char *getMacroFile()
 {
-	scim::String s;
-	bool t;
+	// Static: the returned pointer must outlive this call.
+	static scim::String s;
 
-	s = getenv("HOME");
+	const char *home = getenv("HOME");
+	s = home ? home : "";
 	s.append(SCIM_IMENGINE_UNIKEY_MACROPATH);
 
 	int k=s.length()-1;

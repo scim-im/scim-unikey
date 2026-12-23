@@ -248,9 +248,9 @@ int CMacroTable::writeToFile(const char *fname)
     if (ret != 0)
       continue;
     if (i < m_count-1)
-      sprintf(line, "%s:%s\n", key, text);
+      snprintf(line, sizeof(line), "%s:%s\n", key, text);
     else
-      sprintf(line, "%s:%s", key, text);
+      snprintf(line, sizeof(line), "%s:%s", key, text);
     fputs(line, f);
   }
 

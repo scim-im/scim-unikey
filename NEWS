@@ -1,1 +1,10 @@
-
+2026-12-25 Tz-Huan Huang <tzhuan@gmail.com> 1.0.0
+* requires scim 1.5.0
+* setup program ported to GTK 4 (GtkBuilder instead of glade)
+* user data follows scim's user data directory ($XDG_CONFIG_HOME/scim;
+  an existing ~/.scim keeps being used)
+* unhandled keys go back to the application instead of the deprecated
+  forward_key_event
+* fix the Simple Telex 2 input method check, negative key codes and
+  the macro file path
+* libunikey-scim is no longer installed; no libtool archives (.la)
